@@ -8,7 +8,9 @@ For usage instructions, you can use the next [wiki page](/theonlytails/ketex/wik
 ## Installation
 Ketex can be added to any Kotlin/JVM project with your existing build tools.
 
-Replace `VERSION` in these lines with the following version: [![Maven metadata URL](https://img.shields.io/maven-central/v/com.theonlytails/ketex?color=blue)](https://search.maven.org/artifact/com.theonlytails/ketex) 
+**_WARNING_**: this library requires you to enable context receivers, a new experminental feature available in Kotlin/JVM since version 1.6.20.
+
+Replace `VERSION` in these lines with the following version: [![Maven metadata URL](https://img.shields.io/maven-central/v/com.theonlytails/ketex?color=blue)](https://search.maven.org/artifact/com.theonlytails/ketex)
 
 _click the badge to view instructions for other build tools_
 
