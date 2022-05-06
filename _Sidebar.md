@@ -1,1 +1,0 @@
-Visit the API docs for more info: https://ketex.theonlytails.com/
