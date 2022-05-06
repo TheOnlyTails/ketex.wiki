@@ -70,6 +70,16 @@ Some tokens are built into Ketex, and have special meanings inside regexes (AKA 
 If a token begins with `\` followed by a single character, it can be inverted using the `!` operator.
 For example, `!word` would be equivalent to `\W` (any character that does not match `\w`).
 
+```kt
+regex {
+  +word // \w
+  +!word // \W
+  +digit // \d
+  +any // .
+  +index(1) // \1
+}
+```
+
 _note: `category` doesn't work 100% correctly yet, it needs more work._
 
 ## Sets
