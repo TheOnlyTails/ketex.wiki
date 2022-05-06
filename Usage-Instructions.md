@@ -49,6 +49,29 @@ regex {
 }
 ```
 
+### Built-in tokens
+Some tokens are built into Ketex, and have special meanings inside regexes (AKA meta-sequences).
+
+| Property name | Token | Meaning |
+|:-------------:|:-----:|:-------|
+| [`any`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/any.html) | `.` | any character - `[^\n\r]` |
+| [`newline`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/newline.html) | `\n` | newline character |
+| [`carriageReturn`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/carriage-return.html) | `\r` | carriage return character |
+| [`tab`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/tab.html) | `\t` | tab character |
+| [`word`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/word.html) | `\w` | word character - `[a-zA-Z0-9_]` |
+| [`digit`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/digit.html) | `\d` | digit - `[0-9]` |
+| [`whitespace`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/whitespace.html) | `\s` | whitespace character |
+| [`unicodeNewlines`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/unicode-newlines.html) | `\R` | unicode newline character |
+| [`verticalWhitespace`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/vertical-whitespace.html) | `\v` | vertical whitespace character |
+| [`horizontalWhitespace`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/horizontal-whitespace.html) | `\h` | horizontal whitespace character (spaces, tabs, etc) |
+| [`index`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/index.html) | `\#` | reference another matching group by its index |
+| [`category`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/category.html) | `\p{Property}` | a character in the given script or with the given property |
+
+If a token begins with `\` followed by a single character, it can be inverted using the `!` operator.
+For example, `!word` would be equivalent to `\W` (any character that does not match `\w`).
+
+_note: `category` doesn't work 100% correctly yet, it needs more work._
+
 ## Sets
 Sets are character classes which will match any characters inside them.
 
