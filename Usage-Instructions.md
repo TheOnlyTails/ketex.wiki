@@ -26,7 +26,7 @@ Tokens are a special concept used internally by Ketex to represent text fragment
 They can represent:
 - [`String`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-string/)
 - [`Char`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-char/)
-- [`CharRange`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.ranges/-char-range/)
+- [`CharRange`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.ranges/-char-range/) (uses a [set](#sets))
 - [`KetexGroup`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-group/index.html) (implements `KetexToken` internally, no need for any conversion)
 - [`KetexSet`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-set/index.html) (implements `KetexToken` internally, no need for any conversion)
 
@@ -46,5 +46,42 @@ regex {
   +(KetexToken {
     if (Random().nextBoolean()) "true" else "false"
   })
+}
+```
+
+## Sets
+Sets are character classes which will match any characters inside them.
+
+To create a set, use the [`set`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/set.html) function:
+```kt
+regex {
+  +set {
+    +"a"
+    +"1"
+  } // turns into "[a1]", will match either 'a' or '1'
+}
+```
+
+You can add all types of [tokens](#tokens) to sets (including sets themselves).
+
+You can invert sets (`[^abcd]`) using the [`not`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-set/index.html#1346728423%2FFunctions%2F769193423) operator (`!`).
+
+```kt
+regex {
+  +!set {
+    +"abcd"
+  } // turns into `[^abcd]`
+}
+```
+
+Or intersect them with the infix [`intersect`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-set/index.html#-16721898%2FFunctions%2F769193423) function, which acts the same as a boolean `&&` operator.
+
+```kt
+regex {
+  // turns into `[a-z&&[^g]]`
+  // will match any character from 'a' to 'z' except 'g'
+  +(set {
+    +"a-z"
+  } intersect !set { +'g' }) 
 }
 ```
