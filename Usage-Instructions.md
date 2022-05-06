@@ -145,3 +145,20 @@ regex {
   +("A".token or "B".token) // "A|B"
 }
 ```
+
+## Anchors
+Anchors allow you to assert the position of matches in the regex.
+
+| Name | Token | Description |
+|:----:|:-----:|:------------|
+| [`start`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/start.html) | `^` | matches the beginning of the string |
+| [`end`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/end.html) | `$` | matches the end of the string |
+| [`wordBoundry`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/word-boundry.html) | `^` | matches the position between a word character (`word`) and a non-word character (`!word`) |
+
+```kt
+regex {
+  +start // ^
+  +wordBoundry // \b
+  +end // $
+}
+```
