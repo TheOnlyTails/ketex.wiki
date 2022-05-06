@@ -82,6 +82,78 @@ regex {
 
 _note: `category` doesn't work 100% correctly yet, it needs more work._
 
+## Groups
+Groups let you isolate part of the full match for later referencing or assert the presence of a match without capturing it.
+
+There are 3 major group types: 
+- capture groups (default)
+- non-capture groups
+- positive/negative lookahead/behind
+
+To create a group, use the [`group`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/group.html) function.
+The type can be set using the `type` parameter (the types can be found in the [`KetexGroupType`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-group/-ketex-group-type/index.html) enum).
+
+### Capture Groups
+Capture groups isolate a part of the match, and allow you to reference it later on, while still being included in the capture.
+
+You can either reference the group by its ID (start at 1), or by its name (if its named).
+
+```kt
+regex {
+  +group { // declare a group matching a single character
+    +any
+  }
+  +index(1) // reference the group and find another match equal to the text matched by group 1
+}
+```
+
+To name a group, use the optional `name` parameter in the `group` function.
+Trying to name any other type of group will ignore the name and print an error.
+
+_note: referencing a group by its name isn't supported yet, will be added in another update_
+
+```kt
+regex {
+  +group(name = "anychar") {
+    +any
+  }
+}
+```
+
+### Non-capture Groups
+Non-capture groups work the same as capture groups, but aren't assigned an ID and cannot be named.
+
+They can be created by passing `KetexGroupType.NonCapture` to `type` in `group`.
+
+```kt
+regex {
+  +"A"
+  +group(type = KetexGroupType.NonCapture) {
+    +"A"
+  }
+  +index(1) // this is invalid, the preceding group has no ID
+}
+```
+
+### Positive/Negative Lookahead/behind
+These types of groups allow you to match text *without* including it in the capture.
+
+|                |                  Positive                  |                      Negative                      |
+|:--------------:|:------------------------------------------:|:--------------------------------------------------:|
+| **Lookahead**  | only match if exists after preceding token | only match if doesn't exists after preceding token |
+| **Lookbehind** |   only match if exists before next token   |   only match if doesn't exists before next token   |
+
+These types of groups can be created by passing the relevant types in `KetexGroupType` to the `type` parameter in `group`.
+
+```kt
+regex {
+  +"A" // this "A" will only be matched if followed by another "A"
+  +group(type = KetexGroupType.PositiveLookahead) {
+    +"A" // this "A" won't be captured, only the first "A" will
+  }
+}
+```
+
 ## Sets
 Sets are character classes which will match any characters inside them.
 
