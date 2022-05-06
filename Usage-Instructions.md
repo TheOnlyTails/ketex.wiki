@@ -162,3 +162,13 @@ regex {
   +end // $
 }
 ```
+
+## Escaping
+To avoid accidental adding of meta sequences into the regex, Ketex automatically escapes [all meta characters](https://github.com/TheOnlyTails/ketex/blob/main/src/main/kotlin/com/theonlytails/ketex/KetexFragment.kt#L99=) for you.
+
+To add raw content without escaping, do the following:
+```kt
+regex {
+  add("This will not be escaped. That dot will match any character.", escape = false)
+}
+```
