@@ -52,7 +52,7 @@ regex {
 ### Built-in tokens
 Some tokens are built into Ketex, and have special meanings inside regexes (AKA meta-sequences).
 
-| Property name | Token | Meaning |
+| Property name | Token | Description |
 |:-------------:|:-----:|:-------|
 | [`any`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/any.html) | `.` | any character - `[^\n\r]` |
 | [`newline`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/newline.html) | `\n` | newline character |
@@ -106,5 +106,32 @@ regex {
   +(set {
     +"a-z"
   } intersect !set { +'g' }) 
+}
+```
+
+## Quantifiers
+Quantifiers specify how many times you expect to see a pattern.
+
+| Name | Token | Description |
+|:----:|:-----:|:------------|
+| [`count`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/count.html) | `{5}` | specifies an exact amount |
+| [`between`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/between.html) | `{5,6}` | specifies a range |
+| [`atLeast`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/at-least.html) | `{5,}` | specifies a min amount |
+| [`some`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/some.html) | `+` | matches 1 or more |
+| [`maybe`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/maybe.html) | `*` | matches 0 or more |
+| [`option`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/option.html) | `?` | matches 0 or 1 |
+| [`lazy`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/lazy.html) | `+?` | makes the preceding quantifier match as little chars as possible |
+| [`or`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/or.html) | `a\|b` | matches the 1st token _or_ the 2nd token. can be chained |
+
+```kt
+regex {
+  +("A".token count 5) // "A{5}"
+  +("A".token between 5..6) // "A{5,6}"
+  +("A".token atLeast 5) // "A{5,}"
+  +"A".token.some() // "A+"
+  +"A".token.maybe() // "A*"
+  +"A".token.option() // "A?"
+  +"A".token.some().lazy() // "A+?"
+  +("A".token or "B".token) // "A|B"
 }
 ```
