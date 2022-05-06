@@ -110,13 +110,12 @@ regex {
 To name a group, use the optional `name` parameter in the `group` function.
 Trying to name any other type of group will ignore the name and print an error.
 
-_note: referencing a group by its name isn't supported yet, will be added in another update_
-
 ```kt
 regex {
-  +group(name = "anychar") {
+  +group(name = "anychar") { // will match any single character
     +any
   }
+  +name("anychar") // will match text identical to the one matched in `anychar`
 }
 ```
 
