@@ -166,6 +166,17 @@ regex {
 }
 ```
 
+Additionally, you can use the [`set`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/set.html) property with the get (`[]`) operator to create an inline set.
+
+This method accepts `String`, `Char`, `CharRange`, and `KetexToken`, but only one type per set.
+```kt
+regex {
+  +set["a", "b", "c"]
+  +set['a'..'z', 'A'..'Z', '0'..'9']
+  +set[word, whitespace]
+}
+```
+
 You can add all types of [tokens](#tokens) to sets (including sets themselves).
 
 You can invert sets (`[^abcd]`) using the [`not`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-set/index.html#1346728423%2FFunctions%2F769193423) operator (`!`).
