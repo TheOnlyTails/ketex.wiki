@@ -3,7 +3,7 @@ Ketex is a Kotlin/JVM library which provides a friendly and idiomatic DSL for cr
 
 For API documentation, please take a look at the [docs](https://ketex.theonlytails.com/).
 
-For usage instructions, you can use the next [wiki page](/theonlytails/ketex/wiki/Usage_Instructions).
+For usage instructions, you can use the next [wiki page](/theonlytails/ketex/wiki/Usage-Instructions).
 
 ## Installation
 Ketex can be added to any Kotlin/JVM project with your existing build tools.
