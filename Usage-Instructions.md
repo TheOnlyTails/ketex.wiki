@@ -65,7 +65,7 @@ Some tokens are built into Ketex, and have special meanings inside regexes (AKA 
 | [`verticalWhitespace`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/vertical-whitespace.html) | `\v` | vertical whitespace character |
 | [`horizontalWhitespace`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/horizontal-whitespace.html) | `\h` | horizontal whitespace character (spaces, tabs, etc) |
 | [`index`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/index.html) | `\#` | reference another matching group by its index |
-| [`category`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/category.html) | `\p{Property}` | a character in the given script or with the given property |
+| [`property`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/property.html) | `\p{Property}` | a character in the given script/block or with the given property |
 
 If a token begins with `\` followed by a single character, it can be inverted using the `!` operator.
 For example, `!word` would be equivalent to `\W` (any character that does not match `\w`).
@@ -79,8 +79,6 @@ regex {
   +index(1) // \1
 }
 ```
-
-_note: `category` doesn't work 100% correctly yet, it needs more work._
 
 ## Groups
 Groups let you isolate part of the full match for later referencing or assert the presence of a match without capturing it.
@@ -115,7 +113,6 @@ regex {
   +group(name = "anychar") { // will match any single character
     +any
   }
-  +name("anychar") // will match text identical to the one matched in `anychar`
 }
 ```
 
