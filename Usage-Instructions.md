@@ -30,9 +30,7 @@ They can represent:
 - [`KetexGroup`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-group/index.html) (implements `KetexToken` internally, no need for any conversion)
 - [`KetexSet`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-set/index.html) (implements `KetexToken` internally, no need for any conversion)
 
-Some features of the DSL automatically convert those types into the [`KetexToken`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-token/index.html) type.
-
-However, some features (such as [Quantifiers](#quantifiers)) require you to explicitly convert said types into tokens, which can be done with the [`token`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/token.html) extension property.
+While some features of the DSL automatically convert those types into the [`KetexToken`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/-ketex-token/index.html) type, some (such as [Quantifiers](#quantifiers)) require you to explicitly convert said types into tokens, which can be done with the [`token`](https://ketex.theonlytails.com/ketex/com.theonlytails.ketex/token.html) extension property.
 
 ```kt
 regex {
