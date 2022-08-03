@@ -9,15 +9,15 @@ Examples:
 ```kt
 regex {
   +'A'
-} // returns Regex
+} // : Regex
 
 regexAsString {
   +'A'
-} // returns String - "A"
+} // : String
 
 buildRegex {
   +'A'
-} // returns KetexBuilder
+} // : KetexBuilder
 ```
 
 ## Tokens
