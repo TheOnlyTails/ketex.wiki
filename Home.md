@@ -29,6 +29,6 @@ implementation 'com.theonlytails:ketex:VERSION'
 <dependency>
   <groupId>com.theonlytails</groupId>
   <artifactId>ketex</artifactId>
-  <version>0.1.3</version>
+  <version>VERSION</version>
 </dependency>
 ```
